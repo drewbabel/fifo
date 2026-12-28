@@ -6,8 +6,8 @@ A configurable synchronous and asynchronous FIFO, with:
 
 - Binary pointers with a wrap bit for full and empty detection in a single clock domain.
 - Gray-coded pointers through two-flop synchronizers to cross two independent clock domains.
-- A dual-port memory with separate read and write ports, mapping to distributed RAM at this depth.
-- `wptr_full` and `rptr_empty` managing pointer state and flag logic in their own domains.
+- A dual-port memory with separate read and write ports.
+- Full and empty flags generated in the write and read clock domains.
 
 ![Synchronous FIFO block diagram](docs/sync_fifo_block.svg)
 
@@ -21,9 +21,7 @@ A configurable synchronous and asynchronous FIFO, with:
 | `sync_fifo` | Self-checking testbench |
 | `async_fifo` | Self-checking testbench + SymbiYosys proofs |
 
-`fifomem`, `wptr_full`, and `rptr_empty` are exercised through the `async_fifo` testbench and covered by its proof.
-
-The asynchronous proof runs unbounded k-induction over every input and clock pattern. It establishes that occupancy never exceeds `DEPTH`, that `empty` and `full` assert exactly at zero and `DEPTH`, that the Gray-coded pointers hold their ring ordering, and that neither pointer ever passes the other.
+The `async_fifo` proof uses unbounded k-induction to show that occupancy never exceeds `DEPTH` and that the flags always assert when the FIFO is empty or full.
 
 ## Implementation
 
@@ -37,8 +35,6 @@ Utilization comes from AMD Vivado 2026.1 out-of-context synthesis for the Xilinx
 | `wptr_full` | 10 | 0 | 9 | |
 | `rptr_empty` | 10 | 0 | 9 | |
 | `async_fifo` | 20 | 8 | 46 | 375.8 MHz write, 409.2 MHz read |
-
-`fmax.sh` places and routes each FIFO in a registered-boundary harness, and `vivado/fmax.tcl` drives the same harnesses to reproduce the frequencies above, with the two clock domains declared asynchronous. `async_fifo` carries one frequency per clock domain, since a single figure has no meaning across two independent clocks.
 
 ## Building and running
 
