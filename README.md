@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/fifo/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/fifo/actions/workflows/ci.yml)
 
-A configurable synchronous and asynchronous FIFO in SystemVerilog, with:
+A configurable synchronous and asynchronous FIFO, with:
 
 - Binary pointers with a wrap bit for full and empty detection in a single clock domain.
 - Gray-coded pointers through two-flop synchronizers to cross two independent clock domains.
@@ -46,8 +46,9 @@ Utilization comes from AMD Vivado 2026.1 out-of-context synthesis for the Xilinx
 make MOD=sync_fifo                                  # run a module's testbench
 make wave MOD=sync_fifo                             # run the testbench and open the waveform in Surfer
 make formal MOD=async_fifo                          # run the module's SymbiYosys proof
+make formal wave MOD=async_fifo                     # run the proof and open the waveform if it fails
+make formal view MOD=async_fifo                     # open a past formal waveform in Surfer
 make trace MOD=async_fifo                           # print a formal counterexample as text
-make view-formal MOD=async_fifo                     # open a formal waveform in Surfer
 ./fmax.sh async_fifo tt_async_fifo wr_clk rd_clk    # fmax and utilization
 ```
 
