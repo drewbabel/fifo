@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/fifo/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/fifo/actions/workflows/ci.yml)
 
-A configurable synchronous and asynchronous FIFO in SystemVerilog, with:
+A configurable synchronous and asynchronous FIFO, with:
 
 - Binary pointers with a wrap bit for full and empty detection in a single clock domain.
 - Gray-coded pointers through two-flop synchronizers to cross two independent clock domains.
